@@ -750,3 +750,82 @@ footer {
     font-size: 0.78rem;
   }
 }
+/* ===== CURSOR PERSONALIZADO ===== */
+.cursor-dot,
+.cursor-ring,
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cursor-dot,
+.cursor-ring {
+  z-index: 10000;
+}
+
+.cursor-dot::before,
+.cursor-ring::before,
+.cursor-glow::before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot::before {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px var(--accent-2);
+}
+
+.cursor-ring::before {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 12px rgba(88, 166, 255, 0.4);
+  transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.cursor-glow {
+  z-index: 0;
+}
+
+.cursor-glow::before {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(88, 166, 255, 0.12) 0%, rgba(126, 231, 135, 0.05) 40%, transparent 70%);
+}
+
+body.cursor-visible .cursor-dot,
+body.cursor-visible .cursor-ring,
+body.cursor-visible .cursor-glow {
+  opacity: 1;
+}
+
+/* Ocultar el cursor nativo (se mantiene en campos de texto) */
+body.custom-cursor,
+body.custom-cursor * {
+  cursor: none;
+}
+
+body.custom-cursor input,
+body.custom-cursor textarea {
+  cursor: text;
+}
+
+body.cursor-hover .cursor-ring::before {
+  width: 60px;
+  height: 60px;
+  border-color: var(--accent-2);
+  background: rgba(126, 231, 135, 0.08);
+}
+
+body.cursor-down .cursor-ring::before {
+  width: 24px;
+  height: 24px;
+}

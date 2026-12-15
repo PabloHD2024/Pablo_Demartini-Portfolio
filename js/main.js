@@ -126,4 +126,61 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  /* =========================================
+     6. EFECTO DE CURSOR PERSONALIZADO
+     (solo en dispositivos con mouse)
+     ========================================= */
+  const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (hasMouse && !reduceMotion) {
+    const glow = document.createElement("div");
+    const ring = document.createElement("div");
+    const dot = document.createElement("div");
+    glow.className = "cursor-glow";
+    ring.className = "cursor-ring";
+    dot.className = "cursor-dot";
+    document.body.append(glow, ring, dot);
+    document.body.classList.add("custom-cursor");
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+    let glowX = mouseX;
+    let glowY = mouseY;
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      document.body.classList.add("cursor-visible");
+    });
+
+    document.addEventListener("mouseleave", () => document.body.classList.remove("cursor-visible"));
+    document.addEventListener("mousedown", () => document.body.classList.add("cursor-down"));
+    document.addEventListener("mouseup", () => document.body.classList.remove("cursor-down"));
+
+    // Agrandar el anillo al pasar sobre elementos interactivos
+    const interactive = "a, button, .filter-btn, .card, input, textarea, select, label";
+    document.addEventListener("mouseover", (e) => {
+      if (e.target.closest(interactive)) document.body.classList.add("cursor-hover");
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (e.target.closest(interactive)) document.body.classList.remove("cursor-hover");
+    });
+
+    // El anillo y el brillo siguen al puntero con retardo (interpolación)
+    const animate = () => {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      glowX += (mouseX - glowX) * 0.08;
+      glowY += (mouseY - glowY) * 0.08;
+      ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+      glow.style.transform = `translate(${glowX}px, ${glowY}px)`;
+      requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
+  }
 });
