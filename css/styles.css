@@ -19,6 +19,8 @@
   --accent-grad: linear-gradient(135deg, #58a6ff 0%, #7ee787 100%);
   --radius: 12px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --link: #fff;
+  --link-active: #3cc427;
 }
 
 html {
@@ -426,6 +428,16 @@ body {
   font-size: 1.15rem;
   color: var(--text);
   margin-bottom: 10px;
+}
+
+.project-card h3 a:link, a:visited, a:active{
+  text-decoration: none;
+  color: var(--link);
+}
+
+.project-card h3 a:hover{
+  color: var(--link-active);
+  text-decoration: none;
 }
 
 .project-card p {
